@@ -1,0 +1,186 @@
+<svg viewBox="0 0 1000 680" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', monospace">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0f1e"/>
+      <stop offset="100%" style="stop-color:#0d1526"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4ff" opacity="0.7"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00e676" opacity="0.7"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffab40" opacity="0.7"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="680" fill="url(#bgGrad)"/>
+  <rect width="1000" height="680" fill="none" stroke="#1e2d45" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="500" y="36" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold" filter="url(#glow)" letter-spacing="3">AAROGYA — REAL-TIME MULTILINGUAL VOICE AGENT ARCHITECTURE</text>
+  <line x1="100" y1="50" x2="900" y2="50" stroke="#1e2d45" stroke-width="1"/>
+
+  <!-- ── PATIENT / TELEPHONY LAYER ─────────────────────────── -->
+  <!-- Patient box -->
+  <rect x="30" y="80" width="110" height="60" rx="8" fill="#111827" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="85" y="106" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="bold">PATIENT</text>
+  <text x="85" y="122" text-anchor="middle" fill="#64748b" font-size="10">Phone Call</text>
+  <text x="85" y="136" text-anchor="middle" fill="#64748b" font-size="10">EN / HI / TA</text>
+
+  <!-- Twilio box -->
+  <rect x="185" y="80" width="110" height="60" rx="8" fill="#111827" stroke="#ff5252" stroke-width="1.5"/>
+  <text x="240" y="106" text-anchor="middle" fill="#ff5252" font-size="11" font-weight="bold">TWILIO</text>
+  <text x="240" y="122" text-anchor="middle" fill="#64748b" font-size="10">Media Stream</text>
+  <text x="240" y="136" text-anchor="middle" fill="#64748b" font-size="10">μ-law 8kHz WS</text>
+
+  <!-- Arrows patient → twilio -->
+  <line x1="140" y1="110" x2="183" y2="110" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ── FASTAPI / WEBSOCKET LAYER ─────────────────────────── -->
+  <rect x="340" y="65" width="320" height="90" rx="8" fill="#0d1a2e" stroke="#1e2d45" stroke-width="1"/>
+  <text x="500" y="83" text-anchor="middle" fill="#64748b" font-size="10" letter-spacing="2">FASTAPI APPLICATION</text>
+
+  <!-- WS Handler box -->
+  <rect x="355" y="90" width="135" height="52" rx="6" fill="#111827" stroke="#00d4ff" stroke-width="1.2"/>
+  <text x="422" y="113" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="bold">WebSocket Handler</text>
+  <text x="422" y="127" text-anchor="middle" fill="#64748b" font-size="9">/ws/call/{call_sid}</text>
+  <text x="422" y="139" text-anchor="middle" fill="#64748b" font-size="9">Barge-in · Latency log</text>
+
+  <!-- REST API box -->
+  <rect x="510" y="90" width="135" height="52" rx="6" fill="#111827" stroke="#1e2d45" stroke-width="1"/>
+  <text x="577" y="113" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">REST API</text>
+  <text x="577" y="127" text-anchor="middle" fill="#64748b" font-size="9">Patients · Doctors</text>
+  <text x="577" y="139" text-anchor="middle" fill="#64748b" font-size="9">Appointments · Campaigns</text>
+
+  <!-- Twilio → WS Handler -->
+  <line x1="295" y1="110" x2="353" y2="116" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="325" y="107" fill="#64748b" font-size="9">WS stream</text>
+
+  <!-- ── PIPELINE STAGES (vertical flow) ─────────────────────── -->
+
+  <!-- STT box -->
+  <rect x="100" y="210" width="150" height="65" rx="8" fill="#111827" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="175" y="234" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="bold">STT — DEEPGRAM</text>
+  <text x="175" y="250" text-anchor="middle" fill="#64748b" font-size="10">Nova-2 · Multi-lang</text>
+  <text x="175" y="264" text-anchor="middle" fill="#64748b" font-size="10">streaming · &lt;200ms</text>
+
+  <!-- Language Detect box -->
+  <rect x="290" y="210" width="150" height="65" rx="8" fill="#111827" stroke="#ffab40" stroke-width="1.5"/>
+  <text x="365" y="234" text-anchor="middle" fill="#ffab40" font-size="11" font-weight="bold">LANG DETECT</text>
+  <text x="365" y="250" text-anchor="middle" fill="#64748b" font-size="10">Deepgram hint</text>
+  <text x="365" y="264" text-anchor="middle" fill="#64748b" font-size="10">Unicode heuristic</text>
+
+  <!-- Arrows: WS Handler → STT, STT → Lang detect -->
+  <line x1="422" y1="142" x2="175" y2="208" stroke="#00d4ff" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="5,3"/>
+  <line x1="250" y1="242" x2="288" y2="242" stroke="#00d4ff" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Memory load box -->
+  <rect x="480" y="210" width="150" height="65" rx="8" fill="#111827" stroke="#00e676" stroke-width="1.5"/>
+  <text x="555" y="234" text-anchor="middle" fill="#00e676" font-size="11" font-weight="bold">MEMORY LOAD</text>
+  <text x="555" y="250" text-anchor="middle" fill="#64748b" font-size="10">Redis O(1) fetch</text>
+  <text x="555" y="264" text-anchor="middle" fill="#64748b" font-size="10">Session + Patient ctx</text>
+
+  <!-- Lang detect → memory load arrow -->
+  <line x1="440" y1="242" x2="478" y2="242" stroke="#ffab40" stroke-width="1.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- ── VOICE AGENT / LLM LAYER ──────────────────────────── -->
+  <rect x="100" y="340" width="530" height="80" rx="8" fill="#0d1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="365" y="360" text-anchor="middle" fill="#00d4ff" font-size="12" font-weight="bold" letter-spacing="1" filter="url(#glow)">VOICE AGENT ORCHESTRATOR</text>
+
+  <!-- Claude box inside agent -->
+  <rect x="115" y="368" width="160" height="42" rx="6" fill="#111827" stroke="#00d4ff" stroke-width="1"/>
+  <text x="195" y="387" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="bold">CLAUDE SONNET</text>
+  <text x="195" y="401" text-anchor="middle" fill="#64748b" font-size="9">Tool-calling · &lt;200ms · max 5 iter</text>
+
+  <!-- Tool execution box -->
+  <rect x="295" y="368" width="160" height="42" rx="6" fill="#111827" stroke="#ffab40" stroke-width="1"/>
+  <text x="375" y="387" text-anchor="middle" fill="#ffab40" font-size="10" font-weight="bold">TOOL EXECUTOR</text>
+  <text x="375" y="401" text-anchor="middle" fill="#64748b" font-size="9">check · book · cancel · reschedule</text>
+
+  <!-- Prompt builder box -->
+  <rect x="475" y="368" width="140" height="42" rx="6" fill="#111827" stroke="#00e676" stroke-width="1"/>
+  <text x="545" y="387" text-anchor="middle" fill="#00e676" font-size="10" font-weight="bold">PROMPT BUILDER</text>
+  <text x="545" y="401" text-anchor="middle" fill="#64748b" font-size="9">System + history + context</text>
+
+  <!-- Arrow into agent -->
+  <line x1="365" y1="277" x2="365" y2="338" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ── TTS LAYER ──────────────────────────────────────────── -->
+  <rect x="100" y="485" width="150" height="65" rx="8" fill="#111827" stroke="#00e676" stroke-width="1.5"/>
+  <text x="175" y="509" text-anchor="middle" fill="#00e676" font-size="11" font-weight="bold">TTS — ELEVENLABS</text>
+  <text x="175" y="525" text-anchor="middle" fill="#64748b" font-size="10">Turbo v2 · Streaming</text>
+  <text x="175" y="539" text-anchor="middle" fill="#64748b" font-size="10">EN/HI/TA voices · &lt;60ms</text>
+
+  <!-- Agent → TTS -->
+  <line x1="195" y1="420" x2="175" y2="483" stroke="#00e676" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- TTS → Twilio (return path) -->
+  <path d="M 100 518 Q 50 518 50 400 Q 50 110 183 110" fill="none" stroke="#00e676" stroke-width="1.5" marker-end="url(#arrowGreen)" stroke-dasharray="6,3"/>
+  <text x="38" y="320" fill="#00e676" font-size="9" transform="rotate(-90, 38, 320)">audio stream back</text>
+
+  <!-- ── STORAGE LAYER ─────────────────────────────────────── -->
+  <!-- Redis -->
+  <rect x="700" y="195" width="140" height="75" rx="8" fill="#111827" stroke="#00e676" stroke-width="1.5"/>
+  <text x="770" y="220" text-anchor="middle" fill="#00e676" font-size="11" font-weight="bold">REDIS</text>
+  <text x="770" y="238" text-anchor="middle" fill="#64748b" font-size="10">Session memory (1h TTL)</text>
+  <text x="770" y="252" text-anchor="middle" fill="#64748b" font-size="10">Patient memory (30d TTL)</text>
+  <text x="770" y="266" text-anchor="middle" fill="#64748b" font-size="10">Celery broker</text>
+
+  <!-- Postgres -->
+  <rect x="700" y="295" width="140" height="65" rx="8" fill="#111827" stroke="#ffab40" stroke-width="1.5"/>
+  <text x="770" y="320" text-anchor="middle" fill="#ffab40" font-size="11" font-weight="bold">POSTGRESQL</text>
+  <text x="770" y="338" text-anchor="middle" fill="#64748b" font-size="10">Patients · Doctors · Slots</text>
+  <text x="770" y="352" text-anchor="middle" fill="#64748b" font-size="10">Appointments · Sessions</text>
+
+  <!-- Memory load → Redis -->
+  <line x1="630" y1="235" x2="698" y2="232" stroke="#00e676" stroke-width="1.2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Tool executor → Postgres -->
+  <line x1="455" y1="390" x2="698" y2="326" stroke="#ffab40" stroke-width="1.2" marker-end="url(#arrowAmber)" stroke-dasharray="5,3"/>
+
+  <!-- ── CAMPAIGN / CELERY LAYER ─────────────────────────── -->
+  <rect x="700" y="390" width="140" height="75" rx="8" fill="#111827" stroke="#ff5252" stroke-width="1.5"/>
+  <text x="770" y="413" text-anchor="middle" fill="#ff5252" font-size="11" font-weight="bold">CELERY</text>
+  <text x="770" y="429" text-anchor="middle" fill="#64748b" font-size="10">Worker + Beat</text>
+  <text x="770" y="443" text-anchor="middle" fill="#64748b" font-size="10">Campaign scheduler</text>
+  <text x="770" y="457" text-anchor="middle" fill="#64748b" font-size="10">Reminder sweep (cron)</text>
+
+  <!-- Campaign → Twilio -->
+  <path d="M 770 390 Q 770 360 660 320 Q 490 270 240 160" fill="none" stroke="#ff5252" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="5,3"/>
+  <text x="580" y="295" fill="#ff5252" font-size="9">outbound call</text>
+
+  <!-- ── LATENCY SUMMARY ─────────────────────────────────── -->
+  <rect x="700" y="490" width="140" height="115" rx="8" fill="#0d1a2e" stroke="#1e2d45" stroke-width="1"/>
+  <text x="770" y="510" text-anchor="middle" fill="#64748b" font-size="10" letter-spacing="1">LATENCY BUDGET</text>
+  <line x1="710" y1="516" x2="830" y2="516" stroke="#1e2d45" stroke-width="1"/>
+  <text x="716" y="531" fill="#00d4ff" font-size="10">STT</text>
+  <text x="830" y="531" text-anchor="end" fill="#00d4ff" font-size="10">&lt;200ms</text>
+  <text x="716" y="548" fill="#ffab40" font-size="10">LLM</text>
+  <text x="830" y="548" text-anchor="end" fill="#ffab40" font-size="10">&lt;200ms</text>
+  <text x="716" y="565" fill="#00e676" font-size="10">TTS</text>
+  <text x="830" y="565" text-anchor="end" fill="#00e676" font-size="10">&lt;60ms</text>
+  <line x1="710" y1="573" x2="830" y2="573" stroke="#1e2d45" stroke-width="1"/>
+  <text x="716" y="589" fill="#e2e8f0" font-size="11" font-weight="bold">E2E TARGET</text>
+  <text x="830" y="589" text-anchor="end" fill="#00e676" font-size="11" font-weight="bold">450ms</text>
+
+  <!-- ── LEGEND ────────────────────────────────────────────── -->
+  <rect x="30" y="595" width="650" height="50" rx="6" fill="#0d1a2e" stroke="#1e2d45" stroke-width="1"/>
+  <text x="55" y="614" fill="#64748b" font-size="10" letter-spacing="1">LEGEND:</text>
+  <line x1="110" y1="610" x2="140" y2="610" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="145" y="614" fill="#64748b" font-size="10">audio / realtime data</text>
+  <line x1="275" y1="610" x2="305" y2="610" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+  <text x="310" y="614" fill="#64748b" font-size="10">control / trigger</text>
+  <line x1="420" y1="610" x2="450" y2="610" stroke="#ffab40" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+  <text x="455" y="614" fill="#64748b" font-size="10">DB queries</text>
+  <line x1="530" y1="610" x2="560" y2="610" stroke="#ff5252" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+  <text x="565" y="614" fill="#64748b" font-size="10">outbound campaign</text>
+
+  <text x="55" y="634" fill="#64748b" font-size="10">STT: Deepgram Nova-2  ·  LLM: Anthropic Claude Sonnet  ·  TTS: ElevenLabs Turbo v2  ·  Telephony: Twilio  ·  Memory: Redis + PostgreSQL  ·  Queue: Celery</text>
+</svg>
